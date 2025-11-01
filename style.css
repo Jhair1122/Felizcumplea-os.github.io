@@ -1,0 +1,321 @@
+/* Importar una fuente más moderna (opcional, pero recomendado) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ff69b4);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    color: white;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    top: 30vh;
+    /* ✅ MODIFICACIÓN: Animación de entrada más moderna */
+    animation: popIn 1.5s ease-out;
+}
+
+/* ✅ NUEVA Animación de entrada */
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(-30px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ✅ NUEVA Animación para títulos */
+@keyframes textGlow {
+    0% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff6ec7; }
+    50% { text-shadow: 0 0 10px #fff, 0 0 20px #ff6ec7, 0 0 30px #ff6ec7; }
+    100% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff6ec7; }
+}
+
+.title {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    /* ✅ MODIFICACIÓN: Aplicar brillo al título */
+    animation: textGlow 2.5s infinite ease-in-out;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* ✅ NUEVA Animación para botones */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.8); }
+    100% { transform: scale(1); box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.4); }
+}
+
+button {
+    background-color: #ff4081;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.4);
+    /* ✅ MODIFICACIÓN: Aplicar pulso al botón */
+    animation: pulse 2s infinite ease-in-out;
+}
+
+button:hover {
+    background-color: #ff1e56;
+    transform: scale(1.1);
+    /* ✅ MODIFICACIÓN: Pausar pulso en hover */
+    animation-play-state: paused;
+}
+
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mensaje {
+    background: linear-gradient(120deg, #ff6ec7, #ff9a9e, #fad0c4);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+.mensaje-container {
+    position: relative;
+    top: 30vh;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    padding: 0 20px;
+    /* ✅ MODIFICACIÓN: Animación de entrada */
+    animation: popIn 1.5s ease-out;
+}
+
+/* ✅ MODIFICACIÓN: Aplicar brillo también al título de la 2da pág */
+.mensaje-container h1 {
+    animation: textGlow 2.5s infinite ease-in-out;
+    margin-bottom: 20px;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    background-color: #ff4081;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    background-color: #ff1e56;
+    transform: scale(1.1);
+    /* ✅ MODIFICACIÓN: Añadir sombra en hover */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* Globos */
+#balloons-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #ff69b4;
+    animation: float 8s ease-in infinite;
+    opacity: 0.8;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 2px;
+    height: 25px;
+    background: white;
+    transform: translateX(-50%);
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-400px) rotate(10deg); }
+    100% { transform: translateY(-800px) rotate(-10deg); opacity: 0; }
+}
+
+/* Fuegos artificiales */
+#fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Mensajes interactivos */
+.messages {
+    margin: 30px auto;
+    max-width: 600px;
+    font-size: 1.1em;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    display: none;
+    /* ✅ MODIFICACIÓN: Efecto cristal (Glassmorphism) */
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.message {
+    margin: 15px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === Estilos para mensaje.html === */
+.extra-messages {
+    margin-top: 25px;
+    font-size: 1.1em;
+    color: white;
+    transition: 0.5s;
+}
+
+/* ✅ NUEVO: Estilo para los mensajes que aparecen */
+.fade-message {
+    margin: 10px 0;
+    /* Estado inicial (lo activa el JS) */
+    opacity: 0;
+    transform: translateX(-20px);
+    /* Animación */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.hidden {
+    display: none;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.buttons button {
+    background-color: #ff6ec7;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1em;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    /* ✅ MODIFICACIÓN: Aplicar pulso (hereda de 'button' pero lo re-aseguramos) */
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.buttons button:hover {
+    background-color: #ff1e56;
+    transform: scale(1.1);
+    /* ✅ MODIFICACIÓN: Pausar pulso en hover */
+    animation-play-state: paused;
+}
+
+.surprise {
+    margin-top: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 20px;
+    color: white;
+    animation: fadeIn 1.5s ease;
+    /* ✅ MODIFICACIÓN: Efecto cristal (Glassmorphism) */
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Corazones flotantes */
+#hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+html, body {
+    height: 100%;
+    /* ✅ MODIFICACIÓN: Asegurar que el scroll vertical esté siempre */
+    overflow-y: auto; 
+    scroll-behavior: smooth; 
+}
+
+/* ... (Todo tu CSS anterior va aquí) ... */
+
+/* ... (Estilos de .surprise, #hearts, html, body) ... */
+
+/* ✅ AÑADIDO: Estilos para el botón de control de música */
+.music-control {
+     position: fixed;
+     top: 20px;
+     right: 20px;
+     z-index: 1000;
+     background-color: rgba(255, 255, 255, 0.4);
+     border: 1px solid rgba(255, 255, 255, 0.6);
+     backdrop-filter: blur(5px);
+     color: #333;
+     padding: 10px 15px;
+     border-radius: 25px;
+     cursor: pointer;
+     font-family: "Poppins", sans-serif;
+     font-weight: bold;
+     transition: all 0.3s;
+     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+     animation: none; /* Asegura que no tome la animación de 'button' */
+}
+
+.music-control:hover {
+     background-color: rgba(255, 255, 255, 0.8);
+     transform: scale(1.05);
+}
